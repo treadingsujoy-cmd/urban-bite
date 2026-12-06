@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Bite | Modern Restaurant &amp; Cafe (Portfolio Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0e1f19;
+      --bg-green: #142c24;
+      --bg-green-light: #1c3a30;
+      --cream: #faf6ee;
+      --cream-dark: #f0e8d8;
+      --gold: #c9a252;
+      --gold-light: #dfbe78;
+      --gold-dark: #a68136;
+      --text-dark: #16241f;
+      --text-muted: #52625b;
+      --text-light: #f4efe6;
+      --text-light-muted: #b8c4be;
+      --border-gold: rgba(201, 162, 82, 0.28);
+      --border-light: rgba(22, 36, 31, 0.1);
+      --shadow-sm: 0 6px 20px rgba(14, 31, 25, 0.06);
+      --shadow-md: 0 14px 36px rgba(14, 31, 25, 0.12);
+      --shadow-lg: 0 24px 54px rgba(8, 19, 15, 0.35);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition: all 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      line-height: 1.15;
+      font-weight: 600;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Demo Notice Banner */
+    .demo-banner {
+      background-color: #08130f;
+      color: var(--gold-light);
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .demo-banner strong {
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(14, 31, 25, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      background: rgba(11, 25, 20, 0.98);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    .brand-name span {
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold-light);
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      position: relative;
+      padding: 0.25rem 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.28s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-light);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.55rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: var(--transition);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #0d1c16;
+      box-shadow: 0 6px 20px rgba(201, 162, 82, 0.3);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      box-shadow: 0 10px 26px rgba(201, 162, 82, 0.42);
+    }
+
+    .btn-outline-cream {
+      border: 1.5px solid rgba(250, 246, 238, 0.7);
+      color: var(--cream);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-outline-cream:hover {
+      background: var(--cream);
+      color: var(--bg-dark);
+      border-color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .nav-cta {
+      display: none;
+      padding: 0.62rem 1.3rem;
+      font-size: 0.84rem;
+    }
+
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+    }
+
+    .hamburger span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      position: fixed;
+      top: 76px;
+      left: 0;
+      right: 0;
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 1.5rem 1.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 999;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-menu.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu a {
+      color: var(--cream);
+      font-size: 1.05rem;
+      font-weight: 500;
+      padding: 0.6rem 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--gold-light);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-dark);
+      color: var(--cream);
+      overflow: hidden;
+      padding: 5rem 0 4.5rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+          105deg,
+          rgba(10, 24, 19, 0.92) 0%,
+          rgba(14, 31, 25, 0.8) 52%,
+          rgba(14, 31, 25, 0.58) 100%
+        ),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.03);
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.08); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 1rem;
+      border-radius: 50px;
+      background: rgba(201, 162, 82, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.85rem, 6.5vw, 4.9rem);
+      color: var(--cream);
+      margin-bottom: 0.65rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      color: var(--gold-light);
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-light-muted);
+      max-width: 580px;
+      margin-bottom: 2.15rem;
+      line-height: 1.75;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(250, 246, 238, 0.14);
+    }
+
+    .hero-meta-item span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-meta-item p {
+      font-size: 0.92rem;
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    /* Section Globals */
+    section {
+      padding: 5.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold-dark);
+      margin-bottom: 0.65rem;
+    }
+
+    .dark-section .section-eyebrow {
+      color: var(--gold-light);
+    }
+
+    .section-title {
+      font-size: clamp(2.15rem, 4.2vw, 3.2rem);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    .dark-section {
+      background-color: var(--bg-green);
+      color: var(--cream);
+    }
+
+    .dark-section .section-subtitle {
+      color: var(--text-light-muted);
+    }
+
+    .gold-divider {
+      width: 64px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1rem auto 0;
+    }
+
+    /* About Us Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-images {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.15rem;
+      align-items: center;
+    }
+
+    .about-img-main {
+      border-radius: var(--radius-lg);
+      height: 410px;
+      width: 100%;
+      object-fit: cover;
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-img-sub {
+      border-radius: var(--radius-lg);
+      height: 310px;
+      width: 100%;
+      object-fit: cover;
+      box-shadow: var(--shadow-md);
+      margin-top: 2.5rem;
+    }
+
+    .about-badge-card {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-dark);
+      color: var(--cream);
+      border: 1px solid var(--border-gold);
+      padding: 0.95rem 1.4rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      min-width: 210px;
+    }
+
+    .about-badge-card strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      color: var(--gold-light);
+    }
+
+    .about-badge-card span {
+      font-size: 0.78rem;
+      color: var(--text-light-muted);
+    }
+
+    .about-content .section-eyebrow {
+      display: block;
+    }
+
+    .about-content h2 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+      font-size: 0.98rem;
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--gold);
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-card h4 {
+      font-size: 1.22rem;
+      color: var(--bg-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Menu Section */
+    .menu-section {
+      background: var(--cream-dark);
+    }
+
+    .menu-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .filter-btn {
+      padding: 0.62rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--bg-dark);
+      background: #ffffff;
+      border: 1px solid rgba(20, 44, 36, 0.14);
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    .filter-btn.active {
+      background: var(--bg-dark);
+      color: var(--gold-light);
+      border-color: var(--bg-dark);
+      box-shadow: 0 8px 20px rgba(14, 31, 25, 0.18);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.65rem;
+    }
+
+    .menu-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(20, 44, 36, 0.08);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      animation: fadeScale 0.35s ease forwards;
+    }
+
+    @keyframes fadeScale {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(201, 162, 82, 0.45);
+    }
+
+    .menu-img-wrap {
+      position: relative;
+      height: 205px;
+      overflow: hidden;
+      background: var(--bg-green);
+    }
+
+    .menu-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .menu-card:hover .menu-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .menu-cat-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(14, 31, 25, 0.86);
+      backdrop-filter: blur(6px);
+      color: var(--gold-light);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.72rem;
+      border-radius: 50px;
+      border: 1px solid var(--border-gold);
+    }
+
+    .menu-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .menu-title {
+      font-size: 1.32rem;
+      color: var(--bg-dark);
+      font-weight: 700;
+    }
+
+    .menu-price {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-dark);
+      background: rgba(201, 162, 82, 0.14);
+      padding: 0.2rem 0.65rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 1.15rem;
+      flex-grow: 1;
+    }
+
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .menu-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .order-item-btn {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--bg-green);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.2s ease;
+    }
+
+    .order-item-btn:hover {
+      color: var(--gold-dark);
+    }
+
+    /* Gallery Section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 270px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 24, 19, 0.88) 0%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.35rem;
+      opacity: 0.92;
+      transition: var(--transition);
+    }
+
+    .gallery-overlay span {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .gallery-overlay h4 {
+      font-size: 1.3rem;
+      color: var(--cream);
+      margin-top: 0.2rem;
+    }
+
+    /* Testimonials Section */
+    .reviews-notice {
+      display: inline-block;
+      margin-top: 0.85rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      background: rgba(201, 162, 82, 0.15);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+    }
+
+    .review-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      background: rgba(201, 162, 82, 0.12);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.9rem;
+    }
+
+    .review-text {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1rem;
+    }
+
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-green-light);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--cream);
+    }
+
+    .author-info span {
+      font-size: 0.76rem;
+      color: var(--text-light-muted);
+    }
+
+    /* Location & Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fictional-pill {
+      display: inline-block;
+      background: #fdf3dc;
+      color: #8a6419;
+      border: 1px solid rgba(201, 162, 82, 0.45);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.8rem;
+      border-radius: 6px;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--bg-dark);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .contact-item h4 {
+      font-size: 1.12rem;
+      color: var(--bg-dark);
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-item p,
+    .contact-item a {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .contact-item a:hover {
+      color: var(--gold-dark);
+      text-decoration: underline;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-whatsapp {
+      background: #1f8b4c;
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #18723d;
+      transform: translateY(-2px);
+    }
+
+    .map-wrapper {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      min-height: 360px;
+    }
+
+    .map-header {
+      background: var(--bg-dark);
+      color: var(--cream);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .map-header span {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .map-frame {
+      width: 100%;
+      flex-grow: 1;
+      min-height: 320px;
+      border: 0;
+    }
+
+    /* Footer */
+    .footer {
+      background: #091511;
+      color: var(--text-light-muted);
+      padding: 4rem 0 2rem;
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand p {
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      max-width: 340px;
+      line-height: 1.7;
+    }
+
+    .footer h4 {
+      color: var(--cream);
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-contact p {
+      font-size: 0.88rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 950;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.4);
+      transition: var(--transition);
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.08) translateY(-2px);
+      background: #20bd5a;
+    }
+
+    /* Booking Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 17, 13, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: var(--cream);
+      color: var(--text-dark);
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gold);
+      box-shadow: var(--shadow-lg);
+      padding: 2rem 1.75rem;
+      position: relative;
+      transform: translateY(18px);
+      transition: transform 0.28s ease;
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(20, 44, 36, 0.08);
+      color: var(--bg-dark);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--bg-dark);
+      color: var(--cream);
+    }
+
+    .modal-header {
+      margin-bottom: 1.35rem;
+    }
+
+    .modal-header h3 {
+      font-size: 2rem;
+      color: var(--bg-dark);
+    }
+
+    .modal-header p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--bg-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid rgba(20, 44, 36, 0.18);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+    }
+
+    .form-group input.invalid,
+    .form-group select.invalid {
+      border-color: #c93b3b;
+      background: #fff8f8;
+    }
+
+    .error-msg {
+      font-size: 0.75rem;
+      color: #c93b3b;
+      min-height: 1em;
+      display: none;
+    }
+
+    .form-group.has-error .error-msg {
+      display: block;
+    }
+
+    .booking-success {
+      display: none;
+      text-align: center;
+      padding: 1.25rem 0.5rem;
+    }
+
+    .booking-success.show {
+      display: block;
+    }
+
+    .success-check {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      color: var(--gold-light);
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      border: 2px solid var(--gold);
+    }
+
+    .booking-summary-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 1rem;
+      margin: 1.1rem 0 1.4rem;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Desktop Breakpoints */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: inline-flex;
+      }
+
+      .hamburger,
+      .mobile-menu {
+        display: none !important;
+      }
+
+      .about-pillars {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr 1.1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.4fr 0.8fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .about-grid {
+        grid-template-columns: 1fr 1.05fr;
+        gap: 4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fictional Portfolio Notice -->
+  <div class="demo-banner">
+    <strong>Portfolio Demo Website:</strong> Urban Bite is a fictional restaurant concept. All addresses, phone numbers, reviews, and bookings are sample placeholders.
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Urban Bite Home">
+        <span class="brand-name">Urban <span>Bite</span></span>
+        <span class="brand-sub">Modern Restaurant &amp; Cafe</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-gold nav-cta open-booking-btn">Book a Table</button>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#about" class="mobile-nav-link">About Us</a>
+      <a href="#menu" class="mobile-nav-link">Food Menu</a>
+      <a href="#gallery" class="mobile-nav-link">Gallery</a>
+      <a href="#reviews" class="mobile-nav-link">Reviews</a>
+      <a href="#contact" class="mobile-nav-link">Location &amp; Contact</a>
+      <button type="button" class="btn btn-gold open-booking-btn" style="margin-top: 0.5rem; width: 100%;">Book a Table</button>
+    </div>
+  </header>
+
+  <!-- 1. HOME / HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg" role="img" aria-label="Warm luxury interior of Urban Bite restaurant"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">Dhanmondi, Dhaka &bull; Fictional Demo Concept</div>
+        <h1>Urban Bite</h1>
+        <p class="hero-tagline">Taste the Difference</p>
+        <p class="hero-desc">
+          Welcome to Urban Bite, a contemporary restaurant &amp; cafe in the heart of Dhanmondi. We pair handcrafted comfort classics, stone-baked pizzas, and artisanal pasta with warm hospitality in an intimate, modern dining space.
+        </p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-gold">Explore Menu</a>
+          <button type="button" class="btn btn-outline-cream open-booking-btn">Book a Table</button>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span>Opening Hours</span>
+            <p>Daily: 11:00 AM – 11:00 PM</p>
+          </div>
+          <div class="hero-meta-item">
+            <span>Sample Location</span>
+            <p>Road 8, Dhanmondi, Dhaka</p>
+          </div>
+          <div class="hero-meta-item">
+            <span>Sample Reservation Line</span>
+            <p>+880 1700-123456</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT US -->
+  <section id="about" class="reveal">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-images">
+          <img
+            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80"
+            alt="Elegant dining table setting at Urban Bite"
+            class="about-img-main"
+            loading="lazy"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80"
+            alt="Chef-crafted gourmet dish served at Urban Bite"
+            class="about-img-sub"
+            loading="lazy"
+          />
+          <div class="about-badge-card">
+            <strong>Crafted Fresh</strong>
+            <span>Modern Cafe &amp; Dining Experience</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="section-eyebrow">Our Story &amp; Philosophy</span>
+          <h2>Where Modern Dhaka Dining Meets Timeless Comfort</h2>
+          <p>
+            Conceived as a welcoming neighborhood sanctuary in Dhanmondi, <strong>Urban Bite</strong> brings together the relaxed charm of an artisan cafe and the refined standards of a modern bistro. Every recipe on our menu is designed around bold, honest flavors—from slow-simmered sauces to freshly baked brioche buns.
+          </p>
+          <p>
+            Step inside to warm emerald tones, soft golden ambient lighting, and thoughtfully spaced seating suited for quiet coffee afternoons, business lunches, or celebratory family dinners. Our kitchen prioritizes crisp produce, premium cuts, and attentive table service from the first pour to the final dessert spoon.
+          </p>
+
+          <div class="about-pillars">
+            <div class="pillar-card">
+              <h4>Fresh Ingredients</h4>
+              <p>Daily-sourced herbs, house-made sauces, and quality meats prepared to order.</p>
+            </div>
+            <div class="pillar-card">
+              <h4>Refined Atmosphere</h4>
+              <p>Lush botanical green palette, acoustic comfort, and warm evening lighting.</p>
+            </div>
+            <div class="pillar-card">
+              <h4>Warm Hospitality</h4>
+              <p>Attentive, unhurried service tailored to casual cafe visits and full dinners.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FOOD MENU -->
+  <section id="menu" class="menu-section reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Curated Selections</span>
+        <h2 class="section-title">Our Signature Menu</h2>
+        <p class="section-subtitle">
+          Explore freshly prepared burgers, stone-baked pizzas, creamy pastas, hearty platters, and handcrafted beverages.
+        </p>
+        <div class="gold-divider"></div>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div class="menu-filters" role="tablist" aria-label="Menu Categories">
+        <button type="button" class="filter-btn active" data-category="ALL">All Items (21)</button>
+        <button type="button" class="filter-btn" data-category="BURGERS">Burgers</button>
+        <button type="button" class="filter-btn" data-category="PIZZA">Pizza</button>
+        <button type="button" class="filter-btn" data-category="PASTA">Pasta</button>
+        <button type="button" class="filter-btn" data-category="RICE & MEALS">Rice &amp; Meals</button>
+        <button type="button" class="filter-btn" data-category="DESSERTS">Desserts</button>
+        <button type="button" class="filter-btn" data-category="DRINKS">Drinks</button>
+      </div>
+
+      <!-- Dynamic Menu Grid -->
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. FOOD GALLERY -->
+  <section id="gallery" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Visual Taste</span>
+        <h2 class="section-title">Food &amp; Interior Gallery</h2>
+        <p class="section-subtitle">
+          A glimpse into our kitchen craft, plated favorites, and tranquil Dhanmondi dining room.
+        </p>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
+            alt="Gourmet beef burger with melted cheese"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <span>Signature Grill</span>
+            <h4>Artisan Brioche Burgers</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80"
+            alt="Freshly baked wood-fired style pizza"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <span>Stone-Baked</span>
+            <h4>Hand-Stretched Pizzas</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+            alt="Cozy modern restaurant interior lighting"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <span>Ambiance</span>
+            <h4>Evening Lounge Seating</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80"
+            alt="Creamy pasta garnished with herbs and parmesan"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <span>Italian Classics</span>
+            <h4>Silky House Pastas</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80"
+            alt="Modern cafe coffee bar and warm interior"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <span>Cafe Corner</span>
+            <h4>Daytime Espresso Bar</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=800&q=80"
+            alt="Rich chocolate dessert plated with care"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <span>Sweet Finale</span>
+            <h4>Warm Chocolate Indulgence</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CUSTOMER REVIEWS (FICTIONAL SAMPLES) -->
+  <section id="reviews" class="dark-section reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Guest Impressions</span>
+        <h2 class="section-title">Sample Guest Reviews</h2>
+        <p class="section-subtitle">
+          Illustrative feedback demonstrating how dining experiences at Urban Bite are showcased.
+        </p>
+        <div class="reviews-notice">
+          Note: All testimonials below are fictional sample reviews created for portfolio demonstration.
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div>
+            <span class="review-tag">Fictional Sample Review</span>
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-text">
+              "The Double Cheese Burger and Iced Coffee made for an effortless weekend lunch in Dhanmondi. Calm lighting, attentive staff, and generous portions without feeling heavy."
+            </p>
+          </div>
+          <div class="review-author">
+            <div class="author-avatar">AR</div>
+            <div class="author-info">
+              <strong>Arafat Rahman (Sample Guest)</strong>
+              <span>Dhanmondi, Dhaka &bull; Fictional Testimonial</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div>
+            <span class="review-tag">Fictional Sample Review</span>
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-text">
+              "We ordered the Chicken BBQ Pizza and Alfredo Chicken Pasta for a small family dinner. Everything arrived piping hot, and the Chocolate Lava Cake was the highlight of the evening."
+            </p>
+          </div>
+          <div class="review-author">
+            <div class="author-avatar">NT</div>
+            <div class="author-info">
+              <strong>Nusrat Tasnim (Sample Guest)</strong>
+              <span>Lalmatia, Dhaka &bull; Fictional Testimonial</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div>
+            <span class="review-tag">Fictional Sample Review</span>
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-text">
+              "Love the dark green and warm gold aesthetic—it feels upscale yet welcoming. The Grilled Chicken Platter is well-seasoned and pairs wonderfully with their Fresh Lemonade."
+            </p>
+          </div>
+          <div class="review-author">
+            <div class="author-avatar">TH</div>
+            <div class="author-info">
+              <strong>Tanvir Hasan (Sample Guest)</strong>
+              <span>Banani, Dhaka &bull; Fictional Testimonial</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LOCATION & CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Visit &amp; Connect</span>
+        <h2 class="section-title">Location &amp; Contact</h2>
+        <p class="section-subtitle">
+          Plan your visit, message us on WhatsApp, or reserve a table online using our demo booking system.
+        </p>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="fictional-pill">Fictional Demo Details &mdash; Not a Real Business</span>
+          <h3 style="font-size: 2rem; color: var(--bg-dark);">Urban Bite &mdash; Dhanmondi</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.35rem;">
+            Located along a tree-lined street in Dhanmondi, Dhaka. Walk-ins are welcome, and table reservations are recommended for evening dining.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">&#128205;</div>
+              <div>
+                <h4>Sample Address</h4>
+                <p>House 12, Road 8, Dhanmondi, Dhaka 1205, Bangladesh (Fictional)</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">&#128222;</div>
+              <div>
+                <h4>Sample Phone &amp; WhatsApp</h4>
+                <p><a href="tel:+8801700123456">+880 1700-123456</a> (Sample Number)</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">&#9993;</div>
+              <div>
+                <h4>Sample Email</h4>
+                <p><a href="mailto:hello@urbanbite.example">hello@urbanbite.example</a></p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">&#128337;</div>
+              <div>
+                <h4>Opening Hours</h4>
+                <p>Every day, 11:00 AM – 11:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-actions">
+            <button type="button" class="btn btn-gold open-booking-btn">Reserve a Table</button>
+            <a
+              href="https://wa.me/8801700123456?text=Hello%20Urban%20Bite%20(Demo)!%20I%20would%20like%20to%20inquire%20about%20a%20table%20or%20menu%20item."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+            >
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="map-wrapper">
+          <div class="map-header">
+            <span>Sample Map Area: Dhanmondi, Dhaka</span>
+            <small>Illustrative Demo Location</small>
+          </div>
+          <iframe
+            class="map-frame"
+            title="Sample Map of Dhanmondi, Dhaka"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=90.3665%2C23.7395%2C90.3845%2C23.7525&amp;layer=mapnik&amp;marker=23.7461%2C90.3742"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand">
+            <span class="brand-name">Urban <span>Bite</span></span>
+            <span class="brand-sub">Taste the Difference</span>
+          </a>
+          <p>
+            A modern restaurant &amp; cafe concept blending elevated comfort food, specialty drinks, and warm hospitality in Dhanmondi, Dhaka.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#menu">Food Menu</a></li>
+            <li><a href="#gallery">Food Gallery</a></li>
+            <li><a href="#reviews">Sample Reviews</a></li>
+            <li><a href="#contact">Location &amp; Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Sample Contact Info</h4>
+          <p>House 12, Road 8, Dhanmondi, Dhaka 1205, Bangladesh</p>
+          <p>Phone: +880 1700-123456</p>
+          <p>Email: hello@urbanbite.example</p>
+          <p>Hours: Every day, 11:00 AM – 11:00 PM</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear"></span> Urban Bite. All rights reserved.</p>
+        <p style="color: var(--gold-light);">Fictional Portfolio Demo &mdash; Sample Restaurant Details Only.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/8801700123456?text=Hello%20Urban%20Bite%20(Demo)!%20I%20would%20like%20to%20place%20an%20inquiry."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    aria-label="Chat with Urban Bite sample number on WhatsApp"
+    title="WhatsApp (Sample Number)"
+  >
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 0 0 5.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <!-- Interactive Demo Table Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close booking modal">&times;</button>
+
+      <div id="bookingFormContainer">
+        <div class="modal-header">
+          <span class="fictional-pill" style="margin-bottom: 0.6rem;">Demo Reservation Form</span>
+          <h3 id="bookingModalTitle">Book a Table</h3>
+          <p>Reserve your table at Urban Bite (Dhanmondi). Open daily 11:00 AM – 11:00 PM.</p>
+        </div>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group" id="groupName">
+              <label for="guestName">Full Name *</label>
+              <input type="text" id="guestName" name="guestName" placeholder="e.g. Tariq Ahmed" required />
+              <span class="error-msg">Please enter your full name (at least 2 characters).</span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group" id="groupPhone">
+                <label for="guestPhone">Phone Number *</label>
+                <input type="tel" id="guestPhone" name="guestPhone" placeholder="+880 17XX-XXXXXX" required />
+                <span class="error-msg">Enter a valid phone number.</span>
+              </div>
+
+              <div class="form-group" id="groupGuests">
+                <label for="guestCount">Guests *</label>
+                <select id="guestCount" name="guestCount" required>
+                  <option value="">Select guests</option>
+                  <option value="1 Person">1 Person</option>
+                  <option value="2 People" selected>2 People</option>
+                  <option value="3 People">3 People</option>
+                  <option value="4 People">4 People</option>
+                  <option value="5-6 People">5–6 People</option>
+                  <option value="7+ Group">7+ Group</option>
+                </select>
+                <span class="error-msg">Please choose number of guests.</span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group" id="groupDate">
+                <label for="bookingDate">Date *</label>
+                <input type="date" id="bookingDate" name="bookingDate" required />
+                <span class="error-msg">Please select today or a future date.</span>
+              </div>
+
+              <div class="form-group" id="groupTime">
+                <label for="bookingTime">Time (11 AM – 11 PM) *</label>
+                <select id="bookingTime" name="bookingTime" required>
+                  <option value="">Select time</option>
+                  <option value="11:30 AM">11:30 AM</option>
+                  <option value="1:00 PM">1:00 PM</option>
+                  <option value="2:30 PM">2:30 PM</option>
+                  <option value="5:00 PM">5:00 PM</option>
+                  <option value="7:00 PM">7:00 PM</option>
+                  <option value="8:30 PM">8:30 PM</option>
+                  <option value="10:00 PM">10:00 PM</option>
+                </select>
+                <span class="error-msg">Please select a preferred dining time.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="specialNotes">Special Request / Dish Pre-order (Optional)</label>
+              <textarea id="specialNotes" name="specialNotes" rows="2" placeholder="Window table, birthday note, or favorite dish..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.4rem;">
+              Confirm Demo Reservation
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div class="booking-success" id="bookingSuccess">
+        <div class="success-check">&#10003;</div>
+        <h3 style="font-size: 1.9rem; color: var(--bg-dark);">Demo Booking Confirmed!</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.35rem;">
+          Thank you! This is a portfolio demo confirmation—no real restaurant reservation was placed.
+        </p>
+        <div class="booking-summary-box" id="bookingSummary"></div>
+        <button type="button" class="btn btn-gold" id="resetBookingBtn" style="width: 100%;">
+          Make Another Demo Booking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Complete Menu Data (All 21 requested items with exact BDT prices)
+      const menuItems = [
+        // BURGERS
+        {
+          name: 'Classic Beef Burger',
+          category: 'BURGERS',
+          price: '৳350',
+          desc: 'Flame-grilled beef patty, aged cheddar, crisp lettuce, ripe tomato, pickles, and house smoky sauce on toasted brioche.',
+          img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Double Cheese Burger',
+          category: 'BURGERS',
+          price: '৳450',
+          desc: 'Two juicy seared beef patties layered with double melted cheddar, caramelized onions, and creamy herb aioli.',
+          img: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Crispy Chicken Burger',
+          category: 'BURGERS',
+          price: '৳320',
+          desc: 'Golden buttermilk-fried chicken breast, crunchy coleslaw, cheddar slice, and tangy garlic mayo in a soft bun.',
+          img: 'https://images.unsplash.com/photo-1615297928064-24977384d0da?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'BBQ Chicken Burger',
+          category: 'BURGERS',
+          price: '৳380',
+          desc: 'Chargrilled chicken fillet glazed in hickory BBQ sauce with crispy onion rings, lettuce, and smoked gouda.',
+          img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80'
+        },
+
+        // PIZZA
+        {
+          name: 'Margherita Pizza',
+          category: 'PIZZA',
+          price: '৳550',
+          desc: 'Hand-stretched thin crust topped with San Marzano style tomato sauce, fresh mozzarella, sweet basil, and olive oil.',
+          img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Chicken BBQ Pizza',
+          category: 'PIZZA',
+          price: '৳650',
+          desc: 'Smoky BBQ chicken chunks, red onions, bell peppers, jalapeños, and stretchy mozzarella over a rich barbecue glaze.',
+          img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Pepperoni Pizza',
+          category: 'PIZZA',
+          price: '৳750',
+          desc: 'Generous layers of savory beef pepperoni, bubbling mozzarella, oregano, and zesty tomato sauce baked crisp.',
+          img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Four Cheese Pizza',
+          category: 'PIZZA',
+          price: '৳700',
+          desc: 'Velvety blend of mozzarella, sharp cheddar, parmesan, and creamy gouda finished with cracked black pepper.',
+          img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80'
+        },
+
+        // PASTA
+        {
+          name: 'Alfredo Chicken Pasta',
+          category: 'PASTA',
+          price: '৳420',
+          desc: 'Fettuccine tossed in silky parmesan cream sauce with herb-seared chicken strips, garlic, and fresh parsley.',
+          img: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Creamy Mushroom Pasta',
+          category: 'PASTA',
+          price: '৳390',
+          desc: 'Sautéed button and shiitake mushrooms folded into a rich garlic-thyme cream reduction with aged parmesan.',
+          img: 'https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Spicy Arrabbiata Pasta',
+          category: 'PASTA',
+          price: '৳350',
+          desc: 'Al dente penne simmered in roasted garlic, crushed red chili, and vine-ripened tomato basil sauce.',
+          img: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=700&q=80'
+        },
+
+        // RICE & MEALS
+        {
+          name: 'Chicken Fried Rice',
+          category: 'RICE & MEALS',
+          price: '৳280',
+          desc: 'Wok-tossed fragrant jasmine rice with tender diced chicken, scrambled egg, spring onions, and light soy glaze.',
+          img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Thai Chicken Rice',
+          category: 'RICE & MEALS',
+          price: '৳380',
+          desc: 'Aromatic basil-chili stir-fried chicken served alongside steamed jasmine rice, crisp greens, and sunny-side egg.',
+          img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Grilled Chicken Platter',
+          category: 'RICE & MEALS',
+          price: '৳550',
+          desc: 'Herb-marinated quarter grilled chicken served with garlic butter rice, sautéed seasonal vegetables, and pepper jus.',
+          img: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=80'
+        },
+
+        // DESSERTS
+        {
+          name: 'Chocolate Brownie',
+          category: 'DESSERTS',
+          price: '৳220',
+          desc: 'Fudgy dark chocolate walnut brownie baked with a crackly top and drizzled with warm Belgian-style ganache.',
+          img: 'https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Chocolate Lava Cake',
+          category: 'DESSERTS',
+          price: '৳280',
+          desc: 'Warm dark cocoa sponge cake with a molten liquid chocolate center, dusted lightly with powdered sugar.',
+          img: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Vanilla Ice Cream',
+          category: 'DESSERTS',
+          price: '৳150',
+          desc: 'Two velvety scoops of Madagascar vanilla bean ice cream garnished with a crisp wafer and mint leaf.',
+          img: 'https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=700&q=80'
+        },
+
+        // DRINKS
+        {
+          name: 'Fresh Lemonade',
+          category: 'DRINKS',
+          price: '৳120',
+          desc: 'Freshly squeezed Dhaka kagzi lime juice shaken with chilled water, a hint of garden mint, and light cane syrup.',
+          img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Iced Coffee',
+          category: 'DRINKS',
+          price: '৳180',
+          desc: 'Double-shot roasted espresso poured over crystal ice and chilled milk for a smooth, refreshing cafe pick-me-up.',
+          img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Chocolate Milkshake',
+          category: 'DRINKS',
+          price: '৳220',
+          desc: 'Thick, creamy blend of rich cocoa, chilled milk, and vanilla ice cream topped with dark chocolate drizzle.',
+          img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          name: 'Fresh Orange Juice',
+          category: 'DRINKS',
+          price: '৳160',
+          desc: '100% cold-pressed sweet Valencia oranges served chilled with zero added preservatives.',
+          img: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=80'
+        }
+      ];
+
+      // Render Menu Items
+      const menuGrid = document.getElementById('menuGrid');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+
+      function renderMenu(category) {
+        const filtered = category === 'ALL'
+          ? menuItems
+          : menuItems.filter(item => item.category === category);
+
+        menuGrid.innerHTML = filtered.map(item => `
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="${item.img}" alt="${item.name}" loading="lazy" />
+              <span class="menu-cat-tag">${item.category}</span>
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">${item.name}</h3>
+                <span class="menu-price">${item.price}</span>
+              </div>
+              <p class="menu-desc">${item.desc}</p>
+              <div class="menu-footer">
+                <span class="menu-note">Prepared fresh to order</span>
+                <button type="button" class="order-item-btn" data-dish="${item.name} (${item.price})">
+                  Pre-order w/ Table &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      renderMenu('ALL');
+
+      // Filter Button Click Handler
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderMenu(btn.dataset.category);
+        });
+      });
+
+      // Sticky Navbar & Active Link Highlight
+      const navbar = document.getElementById('navbar');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      const sections = document.querySelectorAll('section[id]');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+
+        let currentId = 'home';
+        sections.forEach(sec => {
+          const top = sec.offsetTop - 130;
+          if (window.scrollY >= top) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+      }, { passive: true });
+
+      // Mobile Hamburger Menu
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function closeMobileMenu() {
+        hamburgerBtn.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      hamburgerBtn.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        hamburgerBtn.classList.toggle('open', isOpen);
+        hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      // Booking Modal Logic & Form Validation
+      const bookingModal = document.getElementById('bookingModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const openBookingBtns = document.querySelectorAll('.open-booking-btn');
+      const bookingForm = document.getElementById('bookingForm');
+      const bookingFormContainer = document.getElementById('bookingFormContainer');
+      const bookingSuccess = document.getElementById('bookingSuccess');
+      const bookingSummary = document.getElementById('bookingSummary');
+      const resetBookingBtn = document.getElementById('resetBookingBtn');
+      const specialNotesInput = document.getElementById('specialNotes');
+      const bookingDateInput = document.getElementById('bookingDate');
+
+      // Set default & min date to today
+      const todayStr = new Date().toISOString().split('T')[0];
+      bookingDateInput.min = todayStr;
+      bookingDateInput.value = todayStr;
+
+      function openBookingModal(prefillDish) {
+        closeMobileMenu();
+        if (prefillDish) {
+          specialNotesInput.value = `Interested in: ${prefillDish}`;
+        }
+        bookingModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeBookingModal() {
+        bookingModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      openBookingBtns.forEach(btn => {
+        btn.addEventListener('click', () => openBookingModal(''));
+      });
+
+      // Delegate "Pre-order w/ Table" buttons inside menu cards
+      menuGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.order-item-btn');
+        if (btn) {
+          openBookingModal(btn.dataset.dish);
+        }
+      });
+
+      closeModalBtn.addEventListener('click', closeBookingModal);
+
+      bookingModal.addEventListener('click', (e) => {
+        if (e.target === bookingModal) {
+          closeBookingModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && bookingModal.classList.contains('open')) {
+          closeBookingModal();
+        }
+      });
+
+      // Validation Helpers
+      function setFieldError(groupId, inputEl, hasError) {
+        const group = document.getElementById(groupId);
+        if (hasError) {
+          group.classList.add('has-error');
+          inputEl.classList.add('invalid');
+        } else {
+          group.classList.remove('has-error');
+          inputEl.classList.remove('invalid');
+        }
+        return !hasError;
+      }
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nameEl = document.getElementById('guestName');
+        const phoneEl = document.getElementById('guestPhone');
+        const guestsEl = document.getElementById('guestCount');
+        const dateEl = document.getElementById('bookingDate');
+        const timeEl = document.getElementById('bookingTime');
+
+        const nameValid = setFieldError('groupName', nameEl, nameEl.value.trim().length < 2);
+        const phoneRegex = /^[+]?[\d\s\-()]{7,18}$/;
+        const phoneValid = setFieldError('groupPhone', phoneEl, !phoneRegex.test(phoneEl.value.trim()));
+        const guestsValid = setFieldError('groupGuests', guestsEl, !guestsEl.value);
+        const dateValid = setFieldError('groupDate', dateEl, !dateEl.value || dateEl.value < todayStr);
+        const timeValid = setFieldError('groupTime', timeEl, !timeEl.value);
+
+        if (nameValid && phoneValid && guestsValid && dateValid && timeValid) {
+          const noteText = specialNotesInput.value.trim();
+          bookingSummary.innerHTML = `
+            <p><strong>Guest:</strong> ${escapeHtml(nameEl.value.trim())}</p>
+            <p><strong>Phone:</strong> ${escapeHtml(phoneEl.value.trim())}</p>
+            <p><strong>Party Size:</strong> ${escapeHtml(guestsEl.value)}</p>
+            <p><strong>Date &amp; Time:</strong> ${escapeHtml(dateEl.value)} at ${escapeHtml(timeEl.value)}</p>
+            ${noteText ? `<p><strong>Notes:</strong> ${escapeHtml(noteText)}</p>` : ''}
+          `;
+          bookingFormContainer.style.display = 'none';
+          bookingSuccess.classList.add('show');
+        }
+      });
+
+      resetBookingBtn.addEventListener('click', () => {
+        bookingForm.reset();
+        bookingDateInput.value = todayStr;
+        document.querySelectorAll('.form-group').forEach(g => g.classList.remove('has-error'));
+        document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+        bookingSuccess.classList.remove('show');
+        bookingFormContainer.style.display = 'block';
+      });
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // Scroll Reveal Observer
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+
+      // Dynamic Footer Year
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
